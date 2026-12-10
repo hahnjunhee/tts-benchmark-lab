@@ -1,0 +1,86 @@
+{
+  "model": "supertone-oss-archive/supertonic-3",
+  "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+  "run": "48470673509",
+  "scripts_sha256": "0a600a82c9f708bd0dc42fbf2086bb0af354c7302f45b465018a848096df2916",
+  "files": [
+    {
+      "id": "01",
+      "bytes": 528462,
+      "duration": 5.990748299319728,
+      "rate": 44100,
+      "sha256": "dfdd50163f9f081e7db58b61a749d6c904cdb395532f8644fca881743a6cb239",
+      "elapsed": 2.898114403999955,
+      "raw_sha256": "de9a5a6cef40ded5f0c2b21f9524c84636e15c22b9ac6ce8a99130e2fc235564",
+      "input_lufs": -25.19,
+      "output_lufs": -23.01,
+      "peak_dbtp": -7.6,
+      "gain_db": 2.19
+    },
+    {
+      "id": "02",
+      "bytes": 546894,
+      "duration": 6.199727891156463,
+      "rate": 44100,
+      "sha256": "8786e1c60304a6634094cda73e4beb3e310d2de8927e459fd4c50dad319c2879",
+      "elapsed": 3.091322009999999,
+      "raw_sha256": "70b322f6ab0436ef4bddd96a97d0d13057991bb95de381533dabc4a6c2d35711",
+      "input_lufs": -25.4,
+      "output_lufs": -23.0,
+      "peak_dbtp": -6.69,
+      "gain_db": 2.4
+    },
+    {
+      "id": "03",
+      "bytes": 596046,
+      "duration": 6.757006802721088,
+      "rate": 44100,
+      "sha256": "63d4500f24f11e2e0137d2386ddeb7ee5020b7282dc8f16c1aff79003c92e20b",
+      "elapsed": 3.3030332339999973,
+      "raw_sha256": "c06505eca1110a54a4b6eb80a73520a55f8e31ea4ca9da428d01c8ae37576832",
+      "input_lufs": -25.41,
+      "output_lufs": -23.0,
+      "peak_dbtp": -5.7,
+      "gain_db": 2.41
+    },
+    {
+      "id": "04",
+      "bytes": 374862,
+      "duration": 4.249251700680272,
+      "rate": 44100,
+      "sha256": "4bce3979e141977f16caa421c3e0f7da4454c531faa5477e5e1b9ec70eb26bb8",
+      "elapsed": 2.1309675440000433,
+      "raw_sha256": "573439e81a3139c2113f81101bb4fdbdf080e72f431c9655bdbffc407d10aeaf",
+      "input_lufs": -25.38,
+      "output_lufs": -22.99,
+      "peak_dbtp": -7.98,
+      "gain_db": 2.38
+    },
+    {
+      "id": "05",
+      "bytes": 479310,
+      "duration": 5.433469387755102,
+      "rate": 44100,
+      "sha256": "23f44a6f2627569dca90b0141d7266f32cd09ad2cdacfd7002dc374d7dc460c6",
+      "elapsed": 2.6935210710000206,
+      "raw_sha256": "ecb33f2b0cdad70c317ee8d55341dfc3b8fc09bbdc871839ee03a91b08052de9",
+      "input_lufs": -26.57,
+      "output_lufs": -23.0,
+      "peak_dbtp": -9.2,
+      "gain_db": 3.57
+    },
+    {
+      "id": "06",
+      "bytes": 3370758,
+      "duration": 38.21632653061224,
+      "rate": 44100,
+      "sha256": "b94d421c7f06ac9f87adf09c6f4bfcb1a82f67edc26d6da39d6570ac64018c4e",
+      "elapsed": 16.75329414800001,
+      "raw_sha256": "67723202ecc0340d8c8385877926c3295b85bc0153089ab149df168418604746",
+      "input_lufs": -25.41,
+      "output_lufs": -23.0,
+      "peak_dbtp": -7.11,
+      "gain_db": 2.41
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "model": "myshell-ai/MeloTTS-Korean",
+  "revision": "0207e5adfc90129a51b6b03d89be6d84360ed323",
+  "run": "48471039734",
+  "scripts_sha256": "0a600a82c9f708bd0dc42fbf2086bb0af354c7302f45b465018a848096df2916",
+  "files": [
+    {
+      "id": "01",
+      "bytes": 616130,
+      "duration": 6.984716553287982,
+      "rate": 44100,
+      "sha256": "e38d94d77045811e0d7f4d46fc8098721777ae2dc06f5b2c1979c44f6f8a4503",
+      "elapsed": 13.148540287999936,
+      "raw_sha256": "ef37cc2f08e40f45cd1f931cb90f7807eb4a580bece97a47008128e0059a53b7",
+      "input_lufs": -17.28,
+      "output_lufs": -23.0,
+      "peak_dbtp": -9.06,
+      "gain_db": -5.72
+    },
+    {
+      "id": "02",
+      "bytes": 669378,
+      "duration": 7.58843537414966,
+      "rate": 44100,
+      "sha256": "72f8992e15a72ba91202d9664af348afbaf40f3c7eb6d95ff006eceb1b9648df",
+      "elapsed": 11.321885803999976,
+      "raw_sha256": "6cc76183c8f5fa1362249cebef482aae6effb5064986341a884f48c502abdaeb",
+      "input_lufs": -17.16,
+      "output_lufs": -22.98,
+      "peak_dbtp": -9.6,
+      "gain_db": -5.84
+    },
+    {
+      "id": "03",
+      "bytes": 628104,
+      "duration": 7.12047619047619,
+      "rate": 44100,
+      "sha256": "a93d4a04d314d8a5d5a261a5449f5ff58a7795bc9c8fb59146ef2f516586aea6",
+      "elapsed": 10.857388782000044,
+      "raw_sha256": "f64363f0efe48b848d7883a0986de0ec95aad6b3e8b8d17a6fee9c771ac47cb9",
+      "input_lufs": -18.06,
+      "output_lufs": -22.99,
+      "peak_dbtp": -8.18,
+      "gain_db": -4.94
+    },
+    {
+      "id": "04",
+      "bytes": 394632,
+      "duration": 4.4734013605442176,
+      "rate": 44100,
+      "sha256": "9dce38dfc87ac3c1dd2ee69ec6d9259dbe60f4790c94e9833f0447d9c37cc948",
+      "elapsed": 6.651792590000014,
+      "raw_sha256": "a3eafe269e7e829acdf0c2c9067721d8876ebce0837f269009377738b78e0f7b",
+      "input_lufs": -16.26,
+      "output_lufs": -23.01,
+      "peak_dbtp": -9.02,
+      "gain_db": -6.74
+    },
+    {
+      "id": "05",
+      "bytes": 554690,
+      "duration": 6.2881179138322,
+      "rate": 44100,
+      "sha256": "d446bfbc4bc22280507990939a67e5d6bf7fe28be1c202796e37fe727cf149eb",
+      "elapsed": 9.547327305999943,
+      "raw_sha256": "c2fc99b8a593153f80a1ed9d6fd91913ede8d1b3edb512973142931f2d39d90d",
+      "input_lufs": -17.38,
+      "output_lufs": -23.02,
+      "peak_dbtp": -8.44,
+      "gain_db": -5.62
+    },
+    {
+      "id": "06",
+      "bytes": 3904972,
+      "duration": 44.2731746031746,
+      "rate": 44100,
+      "sha256": "6cd523770e78cf2b595bee23efd8df501b519eb1e4dbe215e2724bcb3d10ae20",
+      "elapsed": 62.774950918999934,
+      "raw_sha256": "15dc2737dcc99ab85fd29ca01f96eb72fda5d74153b4297c67ad40bd9bc8308e",
+      "input_lufs": -16.99,
+      "output_lufs": -23.0,
+      "peak_dbtp": -8.53,
+      "gain_db": -6.01
+    }
+  ]
+}
