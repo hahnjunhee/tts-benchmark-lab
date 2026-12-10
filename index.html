@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림책 낭독 청취실</title>
+<style>
+:root{font:17px/1.65 system-ui,sans-serif;color:#172c40;background:#f0f4f6}body{max-width:780px;margin:auto;padding:26px 16px 70px}h1{font:700 clamp(2rem,7vw,3.3rem)/1.2 serif;letter-spacing:-.07em}h2{font-size:1.3rem}section,article{background:white;border:1px solid #cbd8df;border-radius:14px;padding:18px;margin:16px 0}article{background:#f7fafb}audio{width:100%}label{display:inline-flex;align-items:center;gap:6px;margin:5px 12px 5px 0}select,button{font:inherit;padding:6px;border-radius:7px;border:1px solid #8ca2b2;background:white}button{cursor:pointer}button:disabled{opacity:.55}#quote{font:1.24rem/1.8 serif}#notice{color:#40596c}button+button{margin-left:.5em}summary{cursor:pointer}output{display:block}
+</style>
+<main><h1>그림책 낭독 청취실</h1><p id="notice" role="status">음성을 확인하고 있어요.</p>
+<section id="panel" hidden><label>대본 <select id="script"></select></label><p id="quote"></p><div id="cards"></div></section>
+<button id="reveal" hidden>평가 완료 · 모델 공개</button><button id="download" hidden>JSON 저장</button>
+<output id="results"></output><details><summary>평가 기준과 음성 출처</summary><p>각 항목은 1점(매우 미흡)부터 5점(매우 좋음)까지입니다. 자연스러움 30%, 발음 25%, 감정 20%, 호흡·속도 15%, 목소리 일관성 10%로 환산합니다. 평가와 재생 순서는 이 브라우저에 저장됩니다. 음성 출처에는 후보 이름이 표시됩니다.</p><a href="LICENSES.md">모델과 라이선스</a></details></main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const names = ['일반 서술','감정 대화','의성어·의태어','과학 용어','숫자·단위','장문 낭독'];
+const labels = ['자연스러움','발음 정확성','감정 표현','호흡·속도','목소리 일관성'];
+const weights = [30,25,20,15,10];
+const engines = ['supertonic','melo','qwen06','qwen17','chatterbox'];
+const node = (tag, text) => Object.assign(document.createElement(tag),{textContent:text});
+function shuffle(items){
+  const out = [...items];
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+  return out;
+}
+async function start(){
+  const scripts = await (await fetch('scripts.json')).json();
+  const loaded = await Promise.all(engines.map(async engine=>{
+    const response = await fetch('audio/'+engine+'/manifest.json',{cache:'no-store'});
+    if(response.status===404) return null;
+    if(!response.ok) throw Error('음성 목록을 읽을 수 없어요.');
+    return {engine,...await response.json()};
+  }));
+  const available=loaded.filter(Boolean);
+  if(available.length<1){$('notice').textContent='합성·검증을 마친 음성이 아직 없습니다.';return}
+  const manifest=Object.fromEntries(available.map(m=>[m.engine,m]));
+  const ids=Object.keys(manifest);
+  const key='narration-v1:'+available.flatMap(m=>m.files.map(f=>f.sha256)).join('.');
+  const state=JSON.parse(localStorage.getItem(key)||'null')||{order:Object.fromEntries(scripts.map(s=>[s.id,shuffle(ids)])),ratings:{},heard:{},revealed:false};
+  const save=()=>localStorage.setItem(key,JSON.stringify(state));
+  save();
+  const tag=(id,engine)=>id+'/'+engine;
+  function totals(){
+    let n=0;
+    for(const s of scripts)for(const engine of ids){
+      const k=tag(s.id,engine);
+      if(state.heard[k] && labels.every((_,i)=>state.ratings[k]?.[i]>=1))n++;
+    }
+    $('notice').textContent=ids.length+'개 음성 후보 · 평가 완료 '+n+' / '+(ids.length*scripts.length)+(ids.length===1?' · 후보 한 개로는 비교 순위를 정할 수 없어요.':'');
+    $('reveal').disabled=n!==ids.length*scripts.length || state.revealed;
+    if(state.revealed){
+      const scored=ids.map(engine=>[manifest[engine].model,scripts.reduce((sum,s)=>sum+weights.reduce((v,w,i)=>v+w*state.ratings[tag(s.id,engine)][i]/5,0),0)/scripts.length]);
+      $('results').textContent=scored.sort((a,b)=>b[1]-a[1]).map(([name,score])=>name+' '+score.toFixed(1)+'점').join(' · ');
+    }
+  }
+  function render(){
+    const s=scripts[$('script').selectedIndex];
+    $('quote').textContent=s.text;
+    $('cards').replaceChildren();
+    state.order[s.id].forEach((engine,n)=>{
+      const k=tag(s.id,engine);
+      const card=node('article','');
+      card.append(node('h2',state.revealed?manifest[engine].model:'음성 '+String.fromCharCode(65+n)));
+      const player=document.createElement('audio');
+      player.controls=true;player.preload='none';player.src='audio/'+engine+'/'+s.id+'.wav';
+      player.onplay=()=>document.querySelectorAll('audio').forEach(a=>{if(a!==player)a.pause()});
+      const heard=node('small',state.heard[k]?'재생 완료':'끝까지 듣고 평가해 주세요.');
+      player.onended=()=>{state.heard[k]=true;heard.textContent='재생 완료';save();totals()};
+      player.onerror=()=>{heard.textContent='음성을 불러오지 못했어요. 다시 시도해 주세요.'};
+      card.append(player,heard,document.createElement('br'));
+      labels.forEach((name,i)=>{
+        const label=node('label',name);
+        const select=document.createElement('select');
+        select.add(new Option('선택',''));
+        for(let v=1;v<=5;v++)select.add(new Option(v+'점',v));
+        select.value=state.ratings[k]?.[i]||''; select.disabled=state.revealed;
+        select.onchange=()=>{(state.ratings[k]??={})[i]=Number(select.value);save();totals()};
+        label.append(select);card.append(label);
+      });
+      $('cards').append(card);
+    });
+    totals();
+  }
+  scripts.forEach((s,i)=>$('script').add(new Option(names[i],s.id)));
+  $('script').onchange=render;
+  $('reveal').onclick=()=>{state.revealed=true;save();render()};
+  $('download').onclick=()=>{
+    const entries=scripts.flatMap(s=>state.order[s.id].map((engine,i)=>{
+      const k=tag(s.id,engine);
+      const row={script:s.id,sample:String.fromCharCode(65+i),heard:!!state.heard[k],scores:state.ratings[k]||{}};
+      return state.revealed?{...row,model:manifest[engine].model,sha256:manifest[engine].files.find(f=>f.id===s.id).sha256}:row;
+    }));
+    const url=URL.createObjectURL(new Blob([JSON.stringify({criteria:labels,weights,revealed:state.revealed,entries},null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='narration-scores.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  for(const id of ['panel','reveal','download'])$(id).hidden=false;
+  render();
+}
+start().catch(e=>{$('notice').textContent='청취실을 열 수 없어요. '+e.message});
+</script></html>
