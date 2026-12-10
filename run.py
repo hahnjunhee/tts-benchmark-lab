@@ -52,10 +52,11 @@ def generator(engine):
             def generate(text, path):
                 options = {"instruct": "따뜻하고 편안하게 어린이에게 동화를 읽어 주세요."} if engine == "qwen17" else {}
                 parts = [text]
-                if engine == "qwen17" and len(text) > 100:
+                if len(text) > 100:
                     parts = re.split(r"(?<=[.!?])\s+", text)
                 audio = []
                 for part in parts:
+                    print(f"Qwen sentence {len(audio) // 2 + 1} of {len(parts)}", flush=True)
                     wav, rate = model.generate_custom_voice(text=part, language="Korean", speaker="Sohee", **options)
                     if audio:
                         audio.append(np.zeros(round(rate * 0.16), dtype=np.float32))
