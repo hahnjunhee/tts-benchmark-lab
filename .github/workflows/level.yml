@@ -1,0 +1,40 @@
+name: Prepare listening copies
+on:
+  workflow_run:
+    workflows: ['Korean CPU benchmark']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/level.yml']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  match:
+    if: github.repository == 'hahnjunhee/tts-benchmark-lab' && github.event.repository.private == false
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    concurrency: prepare-listening-on-main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for engine in supertonic melo qwen06 qwen17 chatterbox; do
+            test -f "audio/$engine/manifest.json" || { echo "Waiting for verified $engine corpus"; exit 0; }
+          done
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python prepare_listening.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add listening
+          if ! git diff --cached --quiet; then
+            git commit -m "Preserve level-matched listening copies with checksums"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
