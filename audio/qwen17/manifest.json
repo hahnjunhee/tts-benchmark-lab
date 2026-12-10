@@ -1,0 +1,56 @@
+{
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+  "run": "48472158170",
+  "scripts_sha256": "0a600a82c9f708bd0dc42fbf2086bb0af354c7302f45b465018a848096df2916",
+  "files": [
+    {
+      "id": "01",
+      "bytes": 314924,
+      "duration": 6.56,
+      "rate": 24000,
+      "sha256": "2ae8aaa27563c783733366cd6d122e76ef1a3a153ad2a195022e4c67cdd1bed1",
+      "elapsed": 45.779495569000005
+    },
+    {
+      "id": "02",
+      "bytes": 357164,
+      "duration": 7.44,
+      "rate": 24000,
+      "sha256": "a28ac12fc32205af4bd9f741ced6427e21e42a5db0553f326b56ccdd6d60c7a3",
+      "elapsed": 51.98171566799999
+    },
+    {
+      "id": "03",
+      "bytes": 211244,
+      "duration": 4.4,
+      "rate": 24000,
+      "sha256": "febef7fbd743cfbe8db7aa601df873eff09171de2629a25112e506977daacc37",
+      "elapsed": 38.169967454000016
+    },
+    {
+      "id": "04",
+      "bytes": 211244,
+      "duration": 4.4,
+      "rate": 24000,
+      "sha256": "d195cd523b592c44e7cf7007d095ca8ed3f5209c450659626c905a939d6e2605",
+      "elapsed": 28.402484302000005
+    },
+    {
+      "id": "05",
+      "bytes": 272684,
+      "duration": 5.68,
+      "rate": 24000,
+      "sha256": "534a681dda8d521522da9f91bc4d1a5092bcfe66a7791ca4e8e9bca83f8e89b4",
+      "elapsed": 40.178923095000016
+    },
+    {
+      "id": "06",
+      "bytes": 2031404,
+      "duration": 42.32,
+      "rate": 24000,
+      "sha256": "ca30b33add4aeb263316cc00b87243a8b432653a90a96ce4070f3bd93c9240d9",
+      "elapsed": 316.90400432100006
+    }
+  ]
+}
