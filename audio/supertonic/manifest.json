@@ -1,0 +1,56 @@
+{
+  "model": "supertone-oss-archive/supertonic-3",
+  "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+  "run": "48470673509",
+  "scripts_sha256": "0a600a82c9f708bd0dc42fbf2086bb0af354c7302f45b465018a848096df2916",
+  "files": [
+    {
+      "id": "01",
+      "bytes": 528428,
+      "duration": 5.990748299319728,
+      "rate": 44100,
+      "sha256": "de9a5a6cef40ded5f0c2b21f9524c84636e15c22b9ac6ce8a99130e2fc235564",
+      "elapsed": 2.898114403999955
+    },
+    {
+      "id": "02",
+      "bytes": 546860,
+      "duration": 6.199727891156463,
+      "rate": 44100,
+      "sha256": "70b322f6ab0436ef4bddd96a97d0d13057991bb95de381533dabc4a6c2d35711",
+      "elapsed": 3.091322009999999
+    },
+    {
+      "id": "03",
+      "bytes": 596012,
+      "duration": 6.757006802721088,
+      "rate": 44100,
+      "sha256": "c06505eca1110a54a4b6eb80a73520a55f8e31ea4ca9da428d01c8ae37576832",
+      "elapsed": 3.3030332339999973
+    },
+    {
+      "id": "04",
+      "bytes": 374828,
+      "duration": 4.249251700680272,
+      "rate": 44100,
+      "sha256": "573439e81a3139c2113f81101bb4fdbdf080e72f431c9655bdbffc407d10aeaf",
+      "elapsed": 2.1309675440000433
+    },
+    {
+      "id": "05",
+      "bytes": 479276,
+      "duration": 5.433469387755102,
+      "rate": 44100,
+      "sha256": "ecb33f2b0cdad70c317ee8d55341dfc3b8fc09bbdc871839ee03a91b08052de9",
+      "elapsed": 2.6935210710000206
+    },
+    {
+      "id": "06",
+      "bytes": 3370724,
+      "duration": 38.21632653061224,
+      "rate": 44100,
+      "sha256": "67723202ecc0340d8c8385877926c3295b85bc0153089ab149df168418604746",
+      "elapsed": 16.75329414800001
+    }
+  ]
+}
