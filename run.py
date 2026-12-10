@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import time
 from pathlib import Path
 
@@ -50,8 +51,16 @@ def generator(engine):
             model = Qwen3TTSModel.from_pretrained(str(assets), device_map="cpu", dtype=torch.float32, attn_implementation="sdpa")
             def generate(text, path):
                 options = {"instruct": "따뜻하고 편안하게 어린이에게 동화를 읽어 주세요."} if engine == "qwen17" else {}
-                wav, rate = model.generate_custom_voice(text=text, language="Korean", speaker="Sohee", **options)
-                sf.write(path, wav[0], rate)
+                parts = [text]
+                if engine == "qwen17" and len(text) > 100:
+                    parts = re.split(r"(?<=[.!?])\s+", text)
+                audio = []
+                for part in parts:
+                    wav, rate = model.generate_custom_voice(text=part, language="Korean", speaker="Sohee", **options)
+                    if audio:
+                        audio.append(np.zeros(round(rate * 0.16), dtype=np.float32))
+                    audio.append(wav[0])
+                sf.write(path, np.concatenate(audio), rate)
     return generate
 
 def main():
