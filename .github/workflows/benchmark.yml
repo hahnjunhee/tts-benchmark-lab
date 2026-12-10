@@ -1,0 +1,61 @@
+name: Korean CPU benchmark
+on:
+  push:
+    paths: ['.github/workflows/benchmark.yml']
+  workflow_dispatch:
+    inputs:
+      engine:
+        type: choice
+        options: [all, supertonic, melo, qwen06, qwen17, chatterbox]
+        default: all
+permissions:
+  contents: write
+jobs:
+  synthesize:
+    if: github.repository == 'hahnjunhee/tts-benchmark-lab' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ${{ fromJSON(inputs.engine && inputs.engine != 'all' && format('["{0}"]', inputs.engine) || '["supertonic","melo","qwen06","qwen17","chatterbox"]') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      ENGINE: ${{ matrix.engine }}
+      OMP_NUM_THREADS: '4'
+      PIP_NO_CACHE_DIR: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y sox libsndfile1 espeak-ng
+          bash install.sh "$ENGINE"
+      - name: Synthesize and decode all six WAVs
+        run: |
+          python -u run.py "$ENGINE"
+          pip freeze > "audio/$ENGINE/environment.txt"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: publication
+      - name: Publish verified audio
+        run: |
+          cd publication
+          mkdir -p audio
+          cp -r "../audio/$ENGINE" audio/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "audio/$ENGINE"
+          git commit -m "Publish verified $ENGINE samples from run $GITHUB_RUN_ID"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$i"
+          done
+          exit 1
