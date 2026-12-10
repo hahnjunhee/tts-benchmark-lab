@@ -23,9 +23,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for engine in supertonic melo qwen06 qwen17 chatterbox; do
-            test -f "audio/$engine/manifest.json" || { echo "Waiting for verified $engine corpus"; exit 0; }
-          done
+          compgen -G 'audio/*/manifest.json' >/dev/null || { echo "No complete corpus yet"; exit 0; }
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
           python prepare_listening.py
