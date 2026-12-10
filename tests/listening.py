@@ -24,7 +24,7 @@ with sync_playwright() as p:
     for i in range(6):
         page.locator('#script').select_option(index=i)
         for card in page.locator('article').all():
-            card.locator('audio').evaluate("""async a=>{a.muted=true;await a.play();if(!Number.isFinite(a.duration))await new Promise(r=>a.addEventListener('loadedmetadata',r,{once:true}));a.currentTime=Math.max(0,a.duration-0.12); await new Promise((r,j)=>{a.onended ? a.addEventListener('ended',r,{once:true}):j('missing handler')})}""")
+            card.locator('audio').evaluate("""async a=>{a.muted=true;a.playbackRate=8;await a.play();if(!Number.isFinite(a.duration))await new Promise(r=>a.addEventListener('loadedmetadata',r,{once:true}));a.currentTime=Math.max(0,a.duration-0.12); await new Promise((r,j)=>{a.onended ? a.addEventListener('ended',r,{once:true}):j('missing handler')})}""")
             for s in card.locator('select').all():s.select_option('3')
     page.reload()
     page.locator('#reveal').click()
