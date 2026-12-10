@@ -12,7 +12,7 @@ def measure(path):
     cmd = ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af",
            "loudnorm=I=-23:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]
     log = subprocess.run(cmd, capture_output=True, text=True, check=True).stderr
-    data = json.loads(log[log.rindex("{"):])
+    data, _ = json.JSONDecoder().raw_decode(log[log.rindex("{"):])
     return float(data["input_i"]), float(data["input_tp"])
 
 def main():
